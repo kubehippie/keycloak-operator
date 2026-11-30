@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.10.3](https://github.com/kubehippie/keycloak-operator/compare/v1.10.2...v1.10.3) (2026-11-30)
+
+### Bugfixes
+
+* **deps:** update golang:1.27.4 docker digest to 3102e2c ([#192](https://github.com/kubehippie/keycloak-operator/issues/192)) ([e8d15ba](https://github.com/kubehippie/keycloak-operator/commit/e8d15bac1cf7489c53f8a6a8dcc168db72ae5d13))
+* **deps:** update golang:1.27.4 docker digest to 5f1b98f ([#193](https://github.com/kubehippie/keycloak-operator/issues/193)) ([fdca840](https://github.com/kubehippie/keycloak-operator/commit/fdca8407ee220342635175c564d6bfc2274e7072))
+
+### Dependencies
+
+* **mise:** update dependency kubectl to v1.37.3 ([#195](https://github.com/kubehippie/keycloak-operator/issues/195)) ([cb3b8b7](https://github.com/kubehippie/keycloak-operator/commit/cb3b8b79db2676e7fa673bc696f3c6c130cb5175))
+* **mise:** update dependency prek to v0.5.12 ([#197](https://github.com/kubehippie/keycloak-operator/issues/197)) ([44fd09b](https://github.com/kubehippie/keycloak-operator/commit/44fd09b7f07ba0408e49570239d4ac1f32f4e323))
+* **patch:** update kubernetes monorepo to v0.37.3 ([#196](https://github.com/kubehippie/keycloak-operator/issues/196)) ([61f7471](https://github.com/kubehippie/keycloak-operator/commit/61f7471f409a175587fa5828658d157b9563f6c9))
+
 ## [1.10.2](https://github.com/kubehippie/keycloak-operator/compare/v1.10.1...v1.10.2) (2026-11-23)
 
 ### Bugfixes
