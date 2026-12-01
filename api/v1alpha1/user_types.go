@@ -61,7 +61,11 @@ type UserSpec struct {
 
 	// temporary specifies whether the password set via the password field is
 	// temporary, forcing the user to change it on next login. Defaults to
-	// true and is only relevant when password is set.
+	// true and is only relevant when password is set. A temporary password is
+	// only applied when the user is created in Keycloak (or adopted without
+	// any password credential) and is never reapplied afterwards, so the
+	// password chosen by the user on first login is kept. A non-temporary
+	// password is enforced on every reconciliation.
 	// +optional
 	// +kubebuilder:default=true
 	Temporary *bool `json:"temporary,omitempty"`

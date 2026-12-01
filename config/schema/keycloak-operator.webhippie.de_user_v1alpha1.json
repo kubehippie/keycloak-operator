@@ -127,7 +127,7 @@
         },
         "temporary": {
           "default": true,
-          "description": "temporary specifies whether the password set via the password field is\ntemporary, forcing the user to change it on next login. Defaults to\ntrue and is only relevant when password is set.",
+          "description": "temporary specifies whether the password set via the password field is\ntemporary, forcing the user to change it on next login. Defaults to\ntrue and is only relevant when password is set. A temporary password is\nonly applied when the user is created in Keycloak (or adopted without\nany password credential) and is never reapplied afterwards, so the\npassword chosen by the user on first login is kept. A non-temporary\npassword is enforced on every reconciliation.",
           "type": "boolean"
         },
         "username": {
