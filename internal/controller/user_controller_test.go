@@ -27,6 +27,7 @@ import (
 	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 )
 
@@ -212,5 +213,44 @@ var _ = Describe("UserReconciler.setPassword", func() {
 		err := reconciler.setPassword(ctx, u, nil, "some-keycloak-id")
 		Expect(err).To(HaveOccurred())
 		Expect(err.Error()).To(ContainSubstring("unable to resolve password"))
+	})
+})
+
+var _ = Describe("isTemporaryPassword", func() {
+	It("defaults to true when spec.temporary is not set", func() {
+		u := &v1alpha1.User{}
+		Expect(isTemporaryPassword(u)).To(BeTrue())
+	})
+
+	It("returns the configured value when spec.temporary is set", func() {
+		u := &v1alpha1.User{Spec: v1alpha1.UserSpec{Temporary: ptr.To(false)}}
+		Expect(isTemporaryPassword(u)).To(BeFalse())
+
+		u.Spec.Temporary = ptr.To(true)
+		Expect(isTemporaryPassword(u)).To(BeTrue())
+	})
+})
+
+var _ = Describe("UserReconciler.setInitialPasswordIfMissing", func() {
+	ctx := context.Background()
+
+	It("is a no-op when spec.password is not set", func() {
+		reconciler := &UserReconciler{Client: k8sClient}
+		u := &v1alpha1.User{Spec: v1alpha1.UserSpec{Username: testUserUsername}}
+		err := reconciler.setInitialPasswordIfMissing(ctx, u, nil, "some-keycloak-id")
+		Expect(err).NotTo(HaveOccurred())
+	})
+
+	It("is a no-op when the password is not temporary", func() {
+		reconciler := &UserReconciler{Client: k8sClient}
+		u := &v1alpha1.User{
+			Spec: v1alpha1.UserSpec{
+				Username:  testUserUsername,
+				Password:  &common.SecretKeyRefOrVal{Value: "secret"},
+				Temporary: ptr.To(false),
+			},
+		}
+		err := reconciler.setInitialPasswordIfMissing(ctx, u, nil, "some-keycloak-id")
+		Expect(err).NotTo(HaveOccurred())
 	})
 })

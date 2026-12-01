@@ -122,6 +122,9 @@ func (r *UserReconciler) reconcileUser(ctx context.Context, instance *v1alpha1.U
 
 		if len(users) > 0 {
 			log.Info("Adopting existing Keycloak user", "id", *users[0].ID)
+			if err := r.setInitialPasswordIfMissing(ctx, instance, session, *users[0].ID); err != nil {
+				return ctrl.Result{}, err
+			}
 			if err := UpdateKeycloakIDStatus(ctx, r.Client, instance, users[0].ID); err != nil {
 				return ctrl.Result{}, err
 			}
@@ -152,8 +155,14 @@ func (r *UserReconciler) reconcileUser(ctx context.Context, instance *v1alpha1.U
 			return ctrl.Result{}, fmt.Errorf("failed to update user in Keycloak: %w", err)
 		}
 
-		if err := r.setPassword(ctx, instance, session, *instance.Status.KeycloakID); err != nil {
-			return ctrl.Result{}, err
+		// A temporary password is only an initial password: it is set when the
+		// user is created and must not be reapplied afterwards, otherwise the
+		// password chosen by the user on first login would be overwritten and
+		// UPDATE_PASSWORD re-added on every reconciliation.
+		if !isTemporaryPassword(instance) {
+			if err := r.setPassword(ctx, instance, session, *instance.Status.KeycloakID); err != nil {
+				return ctrl.Result{}, err
+			}
 		}
 	}
 
@@ -336,16 +345,47 @@ func (r *UserReconciler) setPassword(ctx context.Context, instance *v1alpha1.Use
 		return fmt.Errorf("unable to resolve password: %w", err)
 	}
 
-	temporary := true
-	if instance.Spec.Temporary != nil {
-		temporary = *instance.Spec.Temporary
-	}
+	temporary := isTemporaryPassword(instance)
 
 	if err := session.Client.SetPassword(ctx, session.Token.AccessToken, keycloakID, session.RealmName, password, temporary); err != nil {
 		return fmt.Errorf("failed to set password for user in Keycloak: %w", err)
 	}
 
 	return nil
+}
+
+// setInitialPasswordIfMissing applies a temporary password to an adopted user
+// only if that user has no password credential in Keycloak yet. This covers
+// users created by a previous reconciliation that failed before the password
+// was set or the Keycloak ID was recorded, without ever overwriting a password
+// the user has already chosen. Non-temporary passwords are left to the regular
+// update path, which enforces them on every reconciliation.
+func (r *UserReconciler) setInitialPasswordIfMissing(ctx context.Context, instance *v1alpha1.User, session *KeycloakSession, keycloakID string) error {
+	if instance.Spec.Password == nil || !isTemporaryPassword(instance) {
+		return nil
+	}
+
+	credentials, err := session.Client.GetCredentials(ctx, session.Token.AccessToken, session.RealmName, keycloakID)
+	if err != nil {
+		return fmt.Errorf("failed to list credentials for user in Keycloak: %w", err)
+	}
+
+	for _, c := range credentials {
+		if c != nil && c.Type != nil && *c.Type == "password" {
+			return nil
+		}
+	}
+
+	return r.setPassword(ctx, instance, session, keycloakID)
+}
+
+// isTemporaryPassword reports whether spec.password should be treated as a
+// temporary initial password. It defaults to true when spec.temporary is unset.
+func isTemporaryPassword(u *v1alpha1.User) bool {
+	if u.Spec.Temporary == nil {
+		return true
+	}
+	return *u.Spec.Temporary
 }
 
 // userToGocloak converts a User CR spec into the gocloak representation used

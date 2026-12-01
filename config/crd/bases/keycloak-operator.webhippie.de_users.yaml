@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.22.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   name: users.keycloak-operator.webhippie.de
 spec:
   group: keycloak-operator.webhippie.de
@@ -159,7 +159,11 @@ spec:
                 description: |-
                   temporary specifies whether the password set via the password field is
                   temporary, forcing the user to change it on next login. Defaults to
-                  true and is only relevant when password is set.
+                  true and is only relevant when password is set. A temporary password is
+                  only applied when the user is created in Keycloak (or adopted without
+                  any password credential) and is never reapplied afterwards, so the
+                  password chosen by the user on first login is kept. A non-temporary
+                  password is enforced on every reconciliation.
                 type: boolean
               username:
                 description: username specifies the login name of the user.
