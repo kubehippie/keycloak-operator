@@ -14,7 +14,7 @@ helm install keycloak-operator oci://ghcr.io/kubehippie/charts/keycloak-operator
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | tboerger | <thomas@webhippie.de> | <https://github.com/tboerger> |
 
