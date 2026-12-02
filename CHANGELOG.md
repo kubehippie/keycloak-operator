@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.11.0](https://github.com/kubehippie/keycloak-operator/compare/v1.10.3...v1.11.0) (2026-12-02)
+
+### Bugfixes
+
+* **deps:** update golang:1.27.4 docker digest to 6c84d96 ([#198](https://github.com/kubehippie/keycloak-operator/issues/198)) ([a31f9ac](https://github.com/kubehippie/keycloak-operator/commit/a31f9ac157f590f58fb4f02b327355a08a718c0b))
+* only apply temporary user password on creation ([ee01b95](https://github.com/kubehippie/keycloak-operator/commit/ee01b954a6ad3587d53a6ebbbbce6c718860168c))
+
+### Dependencies
+
+* **minor:** update module github.com/onsi/ginkgo/v2 to v2.35.0 ([#202](https://github.com/kubehippie/keycloak-operator/issues/202)) ([1500a75](https://github.com/kubehippie/keycloak-operator/commit/1500a75f2a4f31bc785cb8b892b99de7df61519e))
+* **mise:** update dependency helm-docs to v1.15.0 ([#199](https://github.com/kubehippie/keycloak-operator/issues/199)) ([7cce0e8](https://github.com/kubehippie/keycloak-operator/commit/7cce0e8430122c7665e03be5bb029192e7b4b915))
+* **mise:** update dependency helm-docs to v1.15.1 ([#201](https://github.com/kubehippie/keycloak-operator/issues/201)) ([93c5467](https://github.com/kubehippie/keycloak-operator/commit/93c5467d0158adb6f0ace0b24ed6be5e93391eaf))
+* **mise:** update dependency prek to v0.6.0 ([#203](https://github.com/kubehippie/keycloak-operator/issues/203)) ([23f6190](https://github.com/kubehippie/keycloak-operator/commit/23f61908bd8fbf7664c55fc0646548b6a3160675))
+
 ## [1.10.3](https://github.com/kubehippie/keycloak-operator/compare/v1.10.2...v1.10.3) (2026-11-30)
 
 ### Bugfixes
