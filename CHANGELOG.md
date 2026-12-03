@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.12.0](https://github.com/kubehippie/keycloak-operator/compare/v1.11.0...v1.12.0) (2026-12-03)
+
+### Features
+
+* integrate optional scopes for clients ([d963dd9](https://github.com/kubehippie/keycloak-operator/commit/d963dd99c3c7d5e318c734d60b978c97acdb977a))
+
 ## [1.11.0](https://github.com/kubehippie/keycloak-operator/compare/v1.10.3...v1.11.0) (2026-12-02)
 
 ### Bugfixes
