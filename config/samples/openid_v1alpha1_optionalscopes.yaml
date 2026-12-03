@@ -1,0 +1,20 @@
+---
+apiVersion: openid.keycloak-operator.webhippie.de/v1alpha1
+kind: OptionalScopes
+
+metadata:
+  name: optionalscopes-sample
+  labels:
+    app.kubernetes.io/name: keycloak-operator
+    app.kubernetes.io/managed-by: kustomize
+
+spec:
+  clientRef:
+    name: openidclient-sample
+
+  optionalScopes:
+    - address
+    - phone
+    - offline_access
+
+...

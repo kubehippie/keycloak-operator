@@ -113,6 +113,9 @@ var _ = BeforeSuite(func() {
 	err = SetupDefaultScopesWebhookWithManager(mgr)
 	Expect(err).NotTo(HaveOccurred())
 
+	err = SetupOptionalScopesWebhookWithManager(mgr)
+	Expect(err).NotTo(HaveOccurred())
+
 	err = SetupClientScopeWebhookWithManager(mgr)
 	Expect(err).NotTo(HaveOccurred())
 

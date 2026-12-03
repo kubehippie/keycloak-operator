@@ -263,6 +263,13 @@ func main() {
 		setupLog.Error(err, "unable to create controller", "controller", "DefaultScopes")
 		os.Exit(1)
 	}
+	if err := (&openidcontroller.OptionalScopesReconciler{
+		Client: mgr.GetClient(),
+		Scheme: mgr.GetScheme(),
+	}).SetupWithManager(mgr); err != nil {
+		setupLog.Error(err, "unable to create controller", "controller", "OptionalScopes")
+		os.Exit(1)
+	}
 	if err := (&openidcontroller.ClientScopeReconciler{
 		Client: mgr.GetClient(),
 		Scheme: mgr.GetScheme(),
@@ -366,6 +373,10 @@ func main() {
 
 		if err := webhookopenidv1alpha1.SetupDefaultScopesWebhookWithManager(mgr); err != nil {
 			setupLog.Error(err, "unable to create webhook", "webhook", "DefaultScopes")
+			os.Exit(1)
+		}
+		if err := webhookopenidv1alpha1.SetupOptionalScopesWebhookWithManager(mgr); err != nil {
+			setupLog.Error(err, "unable to create webhook", "webhook", "OptionalScopes")
 			os.Exit(1)
 		}
 

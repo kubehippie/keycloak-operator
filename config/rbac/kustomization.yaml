@@ -47,8 +47,11 @@ resources:
 - openid_clientscope_editor_role.yaml
 - openid_clientscope_viewer_role.yaml
 - openid_defaultscopes_admin_role.yaml
+- openid_optionalscopes_admin_role.yaml
 - openid_defaultscopes_editor_role.yaml
+- openid_optionalscopes_editor_role.yaml
 - openid_defaultscopes_viewer_role.yaml
+- openid_optionalscopes_viewer_role.yaml
 - openid_openidclient_admin_role.yaml
 - openid_openidclient_editor_role.yaml
 - openid_openidclient_viewer_role.yaml

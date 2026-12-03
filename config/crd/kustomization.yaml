@@ -12,6 +12,7 @@ resources:
 - bases/identity.keycloak-operator.webhippie.de_hardcodedrolemappers.yaml
 - bases/openid.keycloak-operator.webhippie.de_openidclients.yaml
 - bases/openid.keycloak-operator.webhippie.de_defaultscopes.yaml
+- bases/openid.keycloak-operator.webhippie.de_optionalscopes.yaml
 - bases/openid.keycloak-operator.webhippie.de_clientscopes.yaml
 - bases/openid.keycloak-operator.webhippie.de_groupmembershipprotocolmappers.yaml
 - bases/openid.keycloak-operator.webhippie.de_userpropertyprotocolmappers.yaml

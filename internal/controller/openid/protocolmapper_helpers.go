@@ -85,7 +85,7 @@ func isNotFoundAPIError(err error) bool {
 	return errors.As(err, &apiErr) && apiErr.Code == 404
 }
 
-func resolveDefaultScopesPlan(realmScopeIDs map[string]string, desiredNames []string, currentScopes []*gocloak.ClientScope) ([]string, []string, error) {
+func resolveScopesPlan(kind string, realmScopeIDs map[string]string, desiredNames []string, currentScopes []*gocloak.ClientScope) ([]string, []string, error) {
 	desiredSet := make(map[string]struct{}, len(desiredNames))
 	toAdd := make([]string, 0)
 	for _, desiredName := range desiredNames {
@@ -99,7 +99,7 @@ func resolveDefaultScopesPlan(realmScopeIDs map[string]string, desiredNames []st
 
 		scopeID, ok := realmScopeIDs[trimmed]
 		if !ok {
-			return nil, nil, fmt.Errorf("default client scope %q does not exist in realm", trimmed)
+			return nil, nil, fmt.Errorf("%s client scope %q does not exist in realm", kind, trimmed)
 		}
 
 		desiredSet[trimmed] = struct{}{}
@@ -144,4 +144,12 @@ func resolveDefaultScopesPlan(realmScopeIDs map[string]string, desiredNames []st
 	}
 
 	return filteredToAdd, toRemove, nil
+}
+
+func resolveDefaultScopesPlan(realmScopeIDs map[string]string, desiredNames []string, currentScopes []*gocloak.ClientScope) ([]string, []string, error) {
+	return resolveScopesPlan("default", realmScopeIDs, desiredNames, currentScopes)
+}
+
+func resolveOptionalScopesPlan(realmScopeIDs map[string]string, desiredNames []string, currentScopes []*gocloak.ClientScope) ([]string, []string, error) {
+	return resolveScopesPlan("optional", realmScopeIDs, desiredNames, currentScopes)
 }

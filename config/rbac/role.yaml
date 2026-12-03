@@ -98,6 +98,7 @@ rules:
   - fullnameprotocolmappers
   - groupmembershipprotocolmappers
   - openidclients
+  - optionalscopes
   - userattributeprotocolmappers
   - userpropertyprotocolmappers
   verbs:
@@ -117,6 +118,7 @@ rules:
   - fullnameprotocolmappers/finalizers
   - groupmembershipprotocolmappers/finalizers
   - openidclients/finalizers
+  - optionalscopes/finalizers
   - userattributeprotocolmappers/finalizers
   - userpropertyprotocolmappers/finalizers
   verbs:
@@ -130,6 +132,7 @@ rules:
   - fullnameprotocolmappers/status
   - groupmembershipprotocolmappers/status
   - openidclients/status
+  - optionalscopes/status
   - userattributeprotocolmappers/status
   - userpropertyprotocolmappers/status
   verbs:

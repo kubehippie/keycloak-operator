@@ -25,27 +25,27 @@ import (
 var _ = Describe("resolveDefaultScopesPlan", func() {
 	It("returns scopes to add and remove by diffing names", func() {
 		realmScopes := map[string]string{
-			testScopeEmail: "scope-email",
-			"profile":      "scope-profile",
-			"roles":        "scope-roles",
+			testScopeEmail:   testScopeEmailID,
+			testScopeProfile: "scope-profile",
+			"roles":          "scope-roles",
 		}
 		currentScopes := []*gocloak.ClientScope{
-			{Name: gocloak.StringP(testScopeEmail), ID: gocloak.StringP("scope-email")},
+			{Name: gocloak.StringP(testScopeEmail), ID: gocloak.StringP(testScopeEmailID)},
 			{Name: gocloak.StringP("roles"), ID: gocloak.StringP("scope-roles")},
 		}
 
-		toAdd, toRemove, err := resolveDefaultScopesPlan(realmScopes, []string{testScopeEmail, "profile"}, currentScopes)
+		toAdd, toRemove, err := resolveDefaultScopesPlan(realmScopes, []string{testScopeEmail, testScopeProfile}, currentScopes)
 		Expect(err).NotTo(HaveOccurred())
 		Expect(toAdd).To(ConsistOf("scope-profile"))
 		Expect(toRemove).To(ConsistOf("scope-roles"))
 	})
 
 	It("ignores duplicate desired scope names", func() {
-		realmScopes := map[string]string{testScopeEmail: "scope-email"}
+		realmScopes := map[string]string{testScopeEmail: testScopeEmailID}
 
 		toAdd, toRemove, err := resolveDefaultScopesPlan(realmScopes, []string{testScopeEmail, testScopeEmail}, nil)
 		Expect(err).NotTo(HaveOccurred())
-		Expect(toAdd).To(ConsistOf("scope-email"))
+		Expect(toAdd).To(ConsistOf(testScopeEmailID))
 		Expect(toRemove).To(BeEmpty())
 	})
 

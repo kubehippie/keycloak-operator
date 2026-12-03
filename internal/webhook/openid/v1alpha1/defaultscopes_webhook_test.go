@@ -34,7 +34,7 @@ var _ = Describe("DefaultScopes Webhook", func() {
 	validSpec := func() openidv1alpha1.DefaultScopesSpec {
 		return openidv1alpha1.DefaultScopesSpec{
 			ClientRef:     &common.ClientRef{Name: testSampleOpenIDClientName},
-			DefaultScopes: []string{"profile", testScopeEmail},
+			DefaultScopes: []string{testScopeProfile, testScopeEmail},
 		}
 	}
 
@@ -74,7 +74,7 @@ var _ = Describe("DefaultScopes Webhook", func() {
 
 	It("rejects empty scope names", func() {
 		obj.Spec = validSpec()
-		obj.Spec.DefaultScopes = []string{"profile", "   "}
+		obj.Spec.DefaultScopes = []string{testScopeProfile, "   "}
 		_, err := validator.ValidateCreate(ctx, obj)
 		Expect(err).To(HaveOccurred())
 		Expect(err.Error()).To(ContainSubstring("spec.defaultScopes[1]"))

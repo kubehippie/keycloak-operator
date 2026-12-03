@@ -20,6 +20,8 @@ package openid
 // duplicated string literals (golangci-lint goconst).
 const (
 	testScopeEmail          = "email"
+	testScopeProfile        = "profile"
+	testScopeEmailID        = "scope-email"
 	testGroupName           = "groups"
 	testAttributeDepartment = "department"
 	testAttributeTeam       = "team"
