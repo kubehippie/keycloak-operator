@@ -22,6 +22,7 @@ const (
 	testSampleOpenIDClientName = "openidclient-sample"
 	testOtherClientName        = "other-client"
 	testScopeEmail             = "email"
+	testScopeProfile           = "profile"
 	testAttributeDepartment    = "department"
 	testSampleRealmName        = "realm-sample"
 )

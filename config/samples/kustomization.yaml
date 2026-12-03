@@ -10,6 +10,7 @@ resources:
   - identity_v1alpha1_hardcodedrolemapper.yaml
   - openid_v1alpha1_openidclient.yaml
   - openid_v1alpha1_defaultscopes.yaml
+  - openid_v1alpha1_optionalscopes.yaml
   - openid_v1alpha1_clientscope.yaml
   - openid_v1alpha1_groupmembershipprotocolmapper.yaml
   - openid_v1alpha1_userpropertyprotocolmapper.yaml

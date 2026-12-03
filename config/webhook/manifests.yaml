@@ -270,6 +270,26 @@ webhooks:
     service:
       name: webhook-service
       namespace: system
+      path: /mutate-openid-keycloak-operator-webhippie-de-v1alpha1-optionalscopes
+  failurePolicy: Fail
+  name: moptionalscopes-v1alpha1.kb.io
+  rules:
+  - apiGroups:
+    - openid.keycloak-operator.webhippie.de
+    apiVersions:
+    - v1alpha1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - optionalscopes
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: webhook-service
+      namespace: system
       path: /mutate-keycloak-operator-webhippie-de-v1alpha1-realm
   failurePolicy: Fail
   name: mrealm-v1alpha1.kb.io
@@ -629,6 +649,26 @@ webhooks:
     - UPDATE
     resources:
     - openidclients
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: webhook-service
+      namespace: system
+      path: /validate-openid-keycloak-operator-webhippie-de-v1alpha1-optionalscopes
+  failurePolicy: Fail
+  name: voptionalscopes-v1alpha1.kb.io
+  rules:
+  - apiGroups:
+    - openid.keycloak-operator.webhippie.de
+    apiVersions:
+    - v1alpha1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - optionalscopes
   sideEffects: None
 - admissionReviewVersions:
   - v1
