@@ -22,10 +22,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Nerzal/gocloak/v14"
+	"github.com/Nerzal/gocloak/v15"
 	v1alpha1 "github.com/kubehippie/keycloak-operator/api/v1alpha1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -163,7 +164,7 @@ func (r *RoleReconciler) reconcileRole(ctx context.Context, instance *v1alpha1.R
 // for create and update API calls.
 func roleToGocloak(rl *v1alpha1.Role) gocloak.Role {
 	role := gocloak.Role{
-		Name: gocloak.StringP(rl.Spec.Name),
+		Name: ptr.To(rl.Spec.Name),
 	}
 
 	if rl.Spec.Description != nil {

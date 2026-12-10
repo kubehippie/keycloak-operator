@@ -17,9 +17,10 @@ limitations under the License.
 package openid
 
 import (
-	"github.com/Nerzal/gocloak/v14"
+	"github.com/Nerzal/gocloak/v15"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"k8s.io/utils/ptr"
 )
 
 var _ = Describe("resolveOptionalScopesPlan", func() {
@@ -30,8 +31,8 @@ var _ = Describe("resolveOptionalScopesPlan", func() {
 			"roles":          "scope-roles",
 		}
 		currentScopes := []*gocloak.ClientScope{
-			{Name: gocloak.StringP(testScopeEmail), ID: gocloak.StringP(testScopeEmailID)},
-			{Name: gocloak.StringP("roles"), ID: gocloak.StringP("scope-roles")},
+			{Name: ptr.To(testScopeEmail), ID: ptr.To(testScopeEmailID)},
+			{Name: ptr.To("roles"), ID: ptr.To("scope-roles")},
 		}
 
 		toAdd, toRemove, err := resolveOptionalScopesPlan(realmScopes, []string{testScopeEmail, testScopeProfile}, currentScopes)

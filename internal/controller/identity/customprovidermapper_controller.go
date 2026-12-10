@@ -22,11 +22,12 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Nerzal/gocloak/v14"
+	"github.com/Nerzal/gocloak/v15"
 	identityv1alpha1 "github.com/kubehippie/keycloak-operator/api/identity/v1alpha1"
 	controller "github.com/kubehippie/keycloak-operator/internal/controller"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -170,9 +171,9 @@ func (r *CustomProviderMapperReconciler) reconcileCustomProviderMapper(ctx conte
 
 func customProviderMapperToGocloak(mapper *identityv1alpha1.CustomProviderMapper, alias string) gocloak.IdentityProviderMapper {
 	return gocloak.IdentityProviderMapper{
-		Name:                   gocloak.StringP(mapper.Spec.Name),
-		IdentityProviderMapper: gocloak.StringP(mapper.Spec.MapperType),
-		IdentityProviderAlias:  gocloak.StringP(alias),
+		Name:                   ptr.To(mapper.Spec.Name),
+		IdentityProviderMapper: ptr.To(mapper.Spec.MapperType),
+		IdentityProviderAlias:  ptr.To(alias),
 		Config:                 mapper.Spec.Config,
 	}
 }
