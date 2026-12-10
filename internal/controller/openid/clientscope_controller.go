@@ -27,6 +27,7 @@ import (
 	"github.com/kubehippie/keycloak-operator/internal/controller"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -171,7 +172,7 @@ func (r *ClientScopeReconciler) reconcileClientScope(ctx context.Context, instan
 func clientScopeToGocloak(o *v1alpha1.ClientScope) gocloak.ClientScope {
 	includeInTokenScope := boolStringDefaultTrue(o.Spec.IncludeInTokenScope)
 
-	attributes := &gocloak.ClientScopeAttributes{
+	attributes := gocloak.ClientScopeAttributes{
 		IncludeInTokenScope: &includeInTokenScope,
 	}
 
@@ -185,9 +186,9 @@ func clientScopeToGocloak(o *v1alpha1.ClientScope) gocloak.ClientScope {
 	}
 
 	return gocloak.ClientScope{
-		Name:                  gocloak.StringP(o.Spec.Name),
+		Name:                  ptr.To(o.Spec.Name),
 		Description:           o.Spec.Description,
-		Protocol:              gocloak.StringP(openidConnectProtocol),
+		Protocol:              ptr.To(openidConnectProtocol),
 		ClientScopeAttributes: attributes,
 	}
 }

@@ -26,6 +26,7 @@ import (
 	v1alpha1 "github.com/kubehippie/keycloak-operator/api/v1alpha1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -112,8 +113,8 @@ func (r *GroupReconciler) reconcileGroup(ctx context.Context, instance *v1alpha1
 
 	if instance.Status.KeycloakID == nil {
 		groups, err := session.Client.GetGroups(ctx, session.Token.AccessToken, session.RealmName, gocloak.GetGroupsParams{
-			Search: gocloak.StringP(instance.Spec.Name),
-			Exact:  gocloak.BoolP(true),
+			Search: ptr.To(instance.Spec.Name),
+			Exact:  ptr.To(true),
 		})
 		if err != nil {
 			return ctrl.Result{}, fmt.Errorf("failed to search for existing group: %w", err)
@@ -166,7 +167,7 @@ func (r *GroupReconciler) reconcileGroup(ctx context.Context, instance *v1alpha1
 // for create and update API calls.
 func groupToGocloak(g *v1alpha1.Group) gocloak.Group {
 	group := gocloak.Group{
-		Name: gocloak.StringP(g.Spec.Name),
+		Name: ptr.To(g.Spec.Name),
 	}
 
 	if g.Spec.Attributes != nil {

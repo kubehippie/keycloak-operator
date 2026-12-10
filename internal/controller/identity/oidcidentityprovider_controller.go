@@ -28,6 +28,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -194,8 +195,8 @@ func oidcIdentityProviderToGocloak(ctx context.Context, cl client.Client, p *v1a
 	}
 
 	idp := gocloak.IdentityProviderRepresentation{
-		Alias:                     gocloak.StringP(p.Spec.Alias),
-		ProviderID:                gocloak.StringP("oidc"),
+		Alias:                     ptr.To(p.Spec.Alias),
+		ProviderID:                ptr.To("oidc"),
 		Enabled:                   p.Spec.Enabled,
 		DisplayName:               p.Spec.DisplayName,
 		HideOnLogin:               p.Spec.HideOnLoginPage,

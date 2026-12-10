@@ -27,6 +27,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -113,8 +114,8 @@ func (r *UserReconciler) reconcileUser(ctx context.Context, instance *v1alpha1.U
 
 	if instance.Status.KeycloakID == nil {
 		users, err := session.Client.GetUsers(ctx, session.Token.AccessToken, session.RealmName, gocloak.GetUsersParams{
-			Username: gocloak.StringP(instance.Spec.Username),
-			Exact:    gocloak.BoolP(true),
+			Username: ptr.To(instance.Spec.Username),
+			Exact:    ptr.To(true),
 		})
 		if err != nil {
 			return ctrl.Result{}, fmt.Errorf("failed to search for existing user: %w", err)
@@ -263,8 +264,8 @@ func (r *UserReconciler) reconcileRealmRoles(ctx context.Context, instance *v1al
 // exists.
 func findGroupIDByName(ctx context.Context, session *KeycloakSession, name string) (string, error) {
 	groups, err := session.Client.GetGroups(ctx, session.Token.AccessToken, session.RealmName, gocloak.GetGroupsParams{
-		Search: gocloak.StringP(name),
-		Exact:  gocloak.BoolP(true),
+		Search: ptr.To(name),
+		Exact:  ptr.To(true),
 	})
 	if err != nil {
 		return "", err
@@ -392,7 +393,7 @@ func isTemporaryPassword(u *v1alpha1.User) bool {
 // for create and update API calls.
 func userToGocloak(u *v1alpha1.User) gocloak.User {
 	user := gocloak.User{
-		Username:      gocloak.StringP(u.Spec.Username),
+		Username:      ptr.To(u.Spec.Username),
 		Enabled:       u.Spec.Enabled,
 		EmailVerified: u.Spec.EmailVerified,
 		FirstName:     u.Spec.FirstName,

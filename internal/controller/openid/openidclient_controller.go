@@ -28,6 +28,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -128,7 +129,7 @@ func (r *OpenIDClientReconciler) reconcileOpenIDClient(ctx context.Context, inst
 
 	if instance.Status.KeycloakID == nil {
 		clients, err := session.Client.GetClients(ctx, session.Token.AccessToken, session.RealmName, gocloak.GetClientsParams{
-			ClientID: gocloak.StringP(instance.Spec.ClientID),
+			ClientID: ptr.To(instance.Spec.ClientID),
 		})
 		if err != nil {
 			return ctrl.Result{}, fmt.Errorf("failed to search for existing client: %w", err)
@@ -328,7 +329,7 @@ func (r *OpenIDClientReconciler) reconcileServiceAccountClientRoles(ctx context.
 // such client exists.
 func findClientIDByClientID(ctx context.Context, session *controller.KeycloakSession, clientID string) (string, error) {
 	clients, err := session.Client.GetClients(ctx, session.Token.AccessToken, session.RealmName, gocloak.GetClientsParams{
-		ClientID: gocloak.StringP(clientID),
+		ClientID: ptr.To(clientID),
 	})
 	if err != nil {
 		return "", err
@@ -377,7 +378,7 @@ func diffNames(desired, previouslyApplied []string) (toAdd, toRemove []string) {
 // configured) is resolved from the cluster at call time.
 func openIDClientToGocloak(ctx context.Context, cl client.Client, o *v1alpha1.OpenIDClient, ns string) (gocloak.Client, error) {
 	c := gocloak.Client{
-		ClientID:                  gocloak.StringP(o.Spec.ClientID),
+		ClientID:                  ptr.To(o.Spec.ClientID),
 		Name:                      o.Spec.Name,
 		Description:               o.Spec.Description,
 		Enabled:                   o.Spec.Enabled,
@@ -398,14 +399,14 @@ func openIDClientToGocloak(ctx context.Context, cl client.Client, o *v1alpha1.Op
 
 	switch o.Spec.AccessType {
 	case "PUBLIC":
-		c.PublicClient = gocloak.BoolP(true)
-		c.BearerOnly = gocloak.BoolP(false)
+		c.PublicClient = ptr.To(true)
+		c.BearerOnly = ptr.To(false)
 	case "BEARER-ONLY":
-		c.PublicClient = gocloak.BoolP(false)
-		c.BearerOnly = gocloak.BoolP(true)
+		c.PublicClient = ptr.To(false)
+		c.BearerOnly = ptr.To(true)
 	default: // CONFIDENTIAL
-		c.PublicClient = gocloak.BoolP(false)
-		c.BearerOnly = gocloak.BoolP(false)
+		c.PublicClient = ptr.To(false)
+		c.BearerOnly = ptr.To(false)
 	}
 
 	if o.Spec.ClientSecret != nil {
@@ -413,7 +414,7 @@ func openIDClientToGocloak(ctx context.Context, cl client.Client, o *v1alpha1.Op
 		if err != nil {
 			return gocloak.Client{}, fmt.Errorf("unable to resolve clientSecret: %w", err)
 		}
-		c.Secret = gocloak.StringP(secret)
+		c.Secret = ptr.To(secret)
 	}
 
 	return c, nil

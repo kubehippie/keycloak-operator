@@ -26,6 +26,7 @@ import (
 	controller "github.com/kubehippie/keycloak-operator/internal/controller"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -155,9 +156,9 @@ func (r *UserAttributeProtocolMapperReconciler) reconcileUserAttributeProtocolMa
 
 func userAttributeProtocolMapperToGocloak(mapper *v1alpha1.UserAttributeProtocolMapper) gocloak.ProtocolMapperRepresentation {
 	return gocloak.ProtocolMapperRepresentation{
-		Name:           gocloak.StringP(mapper.Spec.Name),
-		Protocol:       gocloak.StringP(openidConnectProtocol),
-		ProtocolMapper: gocloak.StringP("oidc-usermodel-attribute-mapper"),
+		Name:           ptr.To(mapper.Spec.Name),
+		Protocol:       ptr.To(openidConnectProtocol),
+		ProtocolMapper: ptr.To("oidc-usermodel-attribute-mapper"),
 		Config: map[string]string{
 			"user.attribute":                 mapper.Spec.UserAttribute,
 			configKeyClaimName:               mapper.Spec.ClaimName,

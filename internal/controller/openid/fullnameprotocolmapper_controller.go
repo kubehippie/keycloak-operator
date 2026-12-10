@@ -26,6 +26,7 @@ import (
 	controller "github.com/kubehippie/keycloak-operator/internal/controller"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -155,9 +156,9 @@ func (r *FullNameProtocolMapperReconciler) reconcileFullNameProtocolMapper(ctx c
 
 func fullNameProtocolMapperToGocloak(mapper *v1alpha1.FullNameProtocolMapper) gocloak.ProtocolMapperRepresentation {
 	return gocloak.ProtocolMapperRepresentation{
-		Name:           gocloak.StringP(mapper.Spec.Name),
-		Protocol:       gocloak.StringP(openidConnectProtocol),
-		ProtocolMapper: gocloak.StringP("oidc-full-name-mapper"),
+		Name:           ptr.To(mapper.Spec.Name),
+		Protocol:       ptr.To(openidConnectProtocol),
+		ProtocolMapper: ptr.To("oidc-full-name-mapper"),
 		Config: map[string]string{
 			configKeyIDTokenClaim:       boolStringDefaultTrue(mapper.Spec.AddToIDToken),
 			configKeyAccessTokenClaim:   boolStringDefaultTrue(mapper.Spec.AddToAccessToken),

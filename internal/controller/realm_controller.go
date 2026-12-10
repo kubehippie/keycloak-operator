@@ -28,6 +28,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -174,7 +175,7 @@ func realmToGocloak(ctx context.Context, cl client.Client, r *v1alpha1.Realm, ns
 		realm = *existing
 	}
 
-	realm.Realm = gocloak.StringP(r.Spec.Name)
+	realm.Realm = ptr.To(r.Spec.Name)
 
 	applyRealmBasicFields(&realm, r)
 	applyRealmLoginSettings(&realm, r.Spec.Login)

@@ -26,6 +26,7 @@ import (
 	controller "github.com/kubehippie/keycloak-operator/internal/controller"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -163,9 +164,9 @@ func audienceProtocolMapperToGocloak(mapper *v1alpha1.AudienceProtocolMapper) go
 	setOptionalConfig(config, "included.custom.audience", mapper.Spec.IncludedCustomAudience)
 
 	return gocloak.ProtocolMapperRepresentation{
-		Name:           gocloak.StringP(mapper.Spec.Name),
-		Protocol:       gocloak.StringP(openidConnectProtocol),
-		ProtocolMapper: gocloak.StringP("oidc-audience-mapper"),
+		Name:           ptr.To(mapper.Spec.Name),
+		Protocol:       ptr.To(openidConnectProtocol),
+		ProtocolMapper: ptr.To("oidc-audience-mapper"),
 		Config:         config,
 	}
 }
