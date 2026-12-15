@@ -1,5 +1,31 @@
 # Changelog
 
+## [2.0.0](https://github.com/kubehippie/keycloak-operator/compare/v1.12.0...v2.0.0) (2026-12-15)
+
+### Bugfixes
+
+* **deps:** update golang:1.27.5 docker digest to 1369415 ([#219](https://github.com/kubehippie/keycloak-operator/issues/219)) ([ca7f117](https://github.com/kubehippie/keycloak-operator/commit/ca7f11719ab0fa40ce8c42dc79bc178ec7acd627))
+* **deps:** update golang:1.27.5 docker digest to 69a6673 ([#220](https://github.com/kubehippie/keycloak-operator/issues/220)) ([377443a](https://github.com/kubehippie/keycloak-operator/commit/377443a2e01bd445583c58de10c9638aeda51dc9))
+* **deps:** update golang:1.27.5 docker digest to 6db9523 ([#214](https://github.com/kubehippie/keycloak-operator/issues/214)) ([81d6b0e](https://github.com/kubehippie/keycloak-operator/commit/81d6b0ea5e3661bb3623dfd329da5088e0369604))
+* **deps:** update k8s.io/utils digest to 0fdc4ec ([175a170](https://github.com/kubehippie/keycloak-operator/commit/175a1704418155cba27c77619d7a8e733d45cbcc))
+* **deps:** update k8s.io/utils digest to 229abab ([d0eebf7](https://github.com/kubehippie/keycloak-operator/commit/d0eebf77527f31ea5bf869e772099e1944525743))
+
+### Dependencies
+
+* **major:** update module github.com/nerzal/gocloak/v14 to v15 ([#190](https://github.com/kubehippie/keycloak-operator/issues/190)) ([5e03fc2](https://github.com/kubehippie/keycloak-operator/commit/5e03fc2ee203a1e2c1481eb43b25150f75eeb9a9))
+* **minor:** update dependency golangci/golangci-lint to v2.16.0 ([0420e55](https://github.com/kubehippie/keycloak-operator/commit/0420e55b425b3b4818f8aca39e460ad64bedb9be))
+* **minor:** update module github.com/onsi/ginkgo/v2 to v2.36.0 ([#210](https://github.com/kubehippie/keycloak-operator/issues/210)) ([105bb73](https://github.com/kubehippie/keycloak-operator/commit/105bb73a3a153ca7518c5bd64513f48bc348d85d))
+* **minor:** update module github.com/onsi/ginkgo/v2 to v2.37.0 ([#221](https://github.com/kubehippie/keycloak-operator/issues/221)) ([69bfc17](https://github.com/kubehippie/keycloak-operator/commit/69bfc17dc88715838e73b8522ae203585bea1dde))
+* **minor:** update module github.com/onsi/gomega to v1.45.0 ([#211](https://github.com/kubehippie/keycloak-operator/issues/211)) ([c79a4ce](https://github.com/kubehippie/keycloak-operator/commit/c79a4ce5c136aa219dad0d948fff521c0837512f))
+* **mise:** update dependency go to v1.27.5 ([#209](https://github.com/kubehippie/keycloak-operator/issues/209)) ([eb3ff4c](https://github.com/kubehippie/keycloak-operator/commit/eb3ff4c8b012021bc08f3da9a5003dfc6f917e12))
+* **mise:** update dependency helm to v4.3.3 ([#207](https://github.com/kubehippie/keycloak-operator/issues/207)) ([a8c1e4a](https://github.com/kubehippie/keycloak-operator/commit/a8c1e4a52065aeb8ff1eff7b3711e720423ad44b))
+* **mise:** update dependency kubectl to v1.37.4 ([15d28c4](https://github.com/kubehippie/keycloak-operator/commit/15d28c472286d085d05e54b38a83064871b62e2d))
+* **mise:** update dependency prek to v0.6.1 ([#208](https://github.com/kubehippie/keycloak-operator/issues/208)) ([0d088ea](https://github.com/kubehippie/keycloak-operator/commit/0d088eaaf89d03232378bd950a2ee30552fa064d))
+* **mise:** update dependency tilt to v0.38.0 ([#206](https://github.com/kubehippie/keycloak-operator/issues/206)) ([10bc9f2](https://github.com/kubehippie/keycloak-operator/commit/10bc9f265c65ac7e4e322b47ecc3e6b8bbda940f))
+* **mise:** update dependency yq to v4.55.1 ([#222](https://github.com/kubehippie/keycloak-operator/issues/222)) ([ce15375](https://github.com/kubehippie/keycloak-operator/commit/ce15375c62f7c84cd6d85f9b56606f40a8963051))
+* **patch:** update golang docker tag to v1.27.5 ([#213](https://github.com/kubehippie/keycloak-operator/issues/213)) ([ead31fa](https://github.com/kubehippie/keycloak-operator/commit/ead31fab3af7e935c68b03d8444ec061401010f1))
+* **patch:** update kubernetes monorepo to v0.37.4 ([#216](https://github.com/kubehippie/keycloak-operator/issues/216)) ([37ab08e](https://github.com/kubehippie/keycloak-operator/commit/37ab08e850313e6795ce1a1058b23ccee3f1a7ee))
+
 ## [1.12.0](https://github.com/kubehippie/keycloak-operator/compare/v1.11.0...v1.12.0) (2026-12-03)
 
 ### Features
