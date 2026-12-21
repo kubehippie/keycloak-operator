@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.1.0](https://github.com/kubehippie/keycloak-operator/compare/v2.0.0...v2.1.0) (2026-12-21)
+
+### Bugfixes
+
+* **deps:** update golang:1.27.5 docker digest to 3e9fdd8 ([#236](https://github.com/kubehippie/keycloak-operator/issues/236)) ([7ba990e](https://github.com/kubehippie/keycloak-operator/commit/7ba990e3da5f2f6bc17eba75d9da5a95ef6c8694))
+* **deps:** update golang:1.27.5 docker digest to 4e7a11d ([#234](https://github.com/kubehippie/keycloak-operator/issues/234)) ([5834aaa](https://github.com/kubehippie/keycloak-operator/commit/5834aaa97bc5da150285d387278228e4374db6c1))
+
+### Dependencies
+
+* **minor:** update module github.com/onsi/ginkgo/v2 to v2.38.0 ([#224](https://github.com/kubehippie/keycloak-operator/issues/224)) ([8f46279](https://github.com/kubehippie/keycloak-operator/commit/8f46279c02b42151027bd84e0588d38642458980))
+* **minor:** update module github.com/onsi/ginkgo/v2 to v2.39.0 ([#232](https://github.com/kubehippie/keycloak-operator/issues/232)) ([67b703c](https://github.com/kubehippie/keycloak-operator/commit/67b703c0a75a80ce1406348b871dfc3184454dc8))
+* **minor:** update module github.com/onsi/gomega to v1.46.0 ([#227](https://github.com/kubehippie/keycloak-operator/issues/227)) ([f7a1731](https://github.com/kubehippie/keycloak-operator/commit/f7a1731c24dee9148e8ea6a40a97fbc45994ace1))
+* **minor:** update module github.com/onsi/gomega to v1.47.0 ([#233](https://github.com/kubehippie/keycloak-operator/issues/233)) ([6baddfc](https://github.com/kubehippie/keycloak-operator/commit/6baddfc7582b72fc0a58361f7735748b9ddeaf2c))
+* **mise:** update dependency betterleaks to v2 ([#225](https://github.com/kubehippie/keycloak-operator/issues/225)) ([8958c00](https://github.com/kubehippie/keycloak-operator/commit/8958c003fcbd611638a0e8613c4dfba31db8ba04))
+* **mise:** update dependency betterleaks to v2.0.3 ([#226](https://github.com/kubehippie/keycloak-operator/issues/226)) ([e01cfc7](https://github.com/kubehippie/keycloak-operator/commit/e01cfc7de92c64f180428369d8bfc0a1d6f3a800))
+* **mise:** update dependency helm-docs to v1.16.0 ([c4173b9](https://github.com/kubehippie/keycloak-operator/commit/c4173b9e63a06a77d09261e1f3a816b61a7ceb7e))
+* **mise:** update dependency helm-docs to v1.16.1 ([#231](https://github.com/kubehippie/keycloak-operator/issues/231)) ([ca928d4](https://github.com/kubehippie/keycloak-operator/commit/ca928d452aaec7a0aa4a786c838abef4e4cd36fd))
+* **mise:** update dependency kubectl to v1.38.0 ([#229](https://github.com/kubehippie/keycloak-operator/issues/229)) ([034912e](https://github.com/kubehippie/keycloak-operator/commit/034912e277aed783d5763c9c6337e58841eaa9a6))
+* **mise:** update dependency prek to v0.6.2 ([#238](https://github.com/kubehippie/keycloak-operator/issues/238)) ([cd13674](https://github.com/kubehippie/keycloak-operator/commit/cd1367444ca80bb8396db5f90864c4586a288e0d))
+* **patch:** update module github.com/onsi/gomega to v1.45.1 ([#223](https://github.com/kubehippie/keycloak-operator/issues/223)) ([8c070e8](https://github.com/kubehippie/keycloak-operator/commit/8c070e8a2eadcb5f9e2b22669bc43dbe193b58f0))
+* **patch:** update module github.com/onsi/gomega to v1.47.1 ([#237](https://github.com/kubehippie/keycloak-operator/issues/237)) ([d57298f](https://github.com/kubehippie/keycloak-operator/commit/d57298fa9d0aca822c50bf38067d5ce528ae6377))
+
 ## [2.0.0](https://github.com/kubehippie/keycloak-operator/compare/v1.12.0...v2.0.0) (2026-12-15)
 
 ### Bugfixes
