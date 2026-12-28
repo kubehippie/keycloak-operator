@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.0](https://github.com/kubehippie/keycloak-operator/compare/v2.1.0...v2.2.0) (2026-12-28)
+
+### Dependencies
+
+* **minor:** update module github.com/onsi/ginkgo/v2 to v2.40.0 ([#240](https://github.com/kubehippie/keycloak-operator/issues/240)) ([04fa3f3](https://github.com/kubehippie/keycloak-operator/commit/04fa3f35d06ecffe1fdfa9c1f674a42b635c845b))
+* **minor:** update module github.com/onsi/ginkgo/v2 to v2.41.0 ([#250](https://github.com/kubehippie/keycloak-operator/issues/250)) ([18eba82](https://github.com/kubehippie/keycloak-operator/commit/18eba82877f7711627474811cdf537e8e12a2d8e))
+* **patch:** update module github.com/onsi/ginkgo/v2 to v2.40.1 ([#241](https://github.com/kubehippie/keycloak-operator/issues/241)) ([8b9ff4c](https://github.com/kubehippie/keycloak-operator/commit/8b9ff4c2e4b780f1a0c47563ee4c72c2161c1c33))
+* **patch:** update module github.com/onsi/ginkgo/v2 to v2.40.2 ([#243](https://github.com/kubehippie/keycloak-operator/issues/243)) ([dd96e05](https://github.com/kubehippie/keycloak-operator/commit/dd96e05b1bf88dda619a97c7c70c0940572b1616))
+* **patch:** update module github.com/onsi/ginkgo/v2 to v2.40.3 ([#245](https://github.com/kubehippie/keycloak-operator/issues/245)) ([2a63368](https://github.com/kubehippie/keycloak-operator/commit/2a633681d0564cc6eff019d9fece52560fd60ca5))
+* **patch:** update module github.com/onsi/ginkgo/v2 to v2.40.4 ([#247](https://github.com/kubehippie/keycloak-operator/issues/247)) ([883bfa9](https://github.com/kubehippie/keycloak-operator/commit/883bfa94f7a59011f3e7041343be14cf9e6371c2))
+* **patch:** update module github.com/onsi/ginkgo/v2 to v2.40.5 ([#248](https://github.com/kubehippie/keycloak-operator/issues/248)) ([90e5300](https://github.com/kubehippie/keycloak-operator/commit/90e53006ee703df8448c7feffe5f4b25ec472885))
+* **patch:** update module github.com/onsi/gomega to v1.47.2 ([#239](https://github.com/kubehippie/keycloak-operator/issues/239)) ([1da40da](https://github.com/kubehippie/keycloak-operator/commit/1da40da6ae6d3fe09240f3e026ac598773d3e975))
+* **patch:** update module github.com/onsi/gomega to v1.47.3 ([#242](https://github.com/kubehippie/keycloak-operator/issues/242)) ([3eb12cc](https://github.com/kubehippie/keycloak-operator/commit/3eb12cc70afe3b26e6771a8cb64c535b45c78d0e))
+* **patch:** update module github.com/onsi/gomega to v1.47.4 ([#244](https://github.com/kubehippie/keycloak-operator/issues/244)) ([2e61f11](https://github.com/kubehippie/keycloak-operator/commit/2e61f1151e0915cf2a67153584b1b25b033b3a7f))
+* **patch:** update module github.com/onsi/gomega to v1.47.5 ([#246](https://github.com/kubehippie/keycloak-operator/issues/246)) ([6283192](https://github.com/kubehippie/keycloak-operator/commit/6283192c1663b32184e90c8a7f11678eb987fbbd))
+
 ## [2.1.0](https://github.com/kubehippie/keycloak-operator/compare/v2.0.0...v2.1.0) (2026-12-21)
 
 ### Bugfixes
